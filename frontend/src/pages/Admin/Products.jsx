@@ -178,9 +178,9 @@ const Products = () => {
   const renderImageSection = () => {
     if (imageSource === 'folder') {
       return (
-        <div className="flex items-start gap-4 p-4 bg-green-50 border border-green-200 rounded-xl">
-          <img src={imagePreview} alt="auto" className="h-28 w-28 object-cover rounded-lg border shadow-sm" />
-          <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-4 p-4 bg-green-50 border border-green-200 rounded-xl sm:flex-row sm:items-start">
+          <img src={imagePreview} alt="auto" className="h-24 w-24 object-cover rounded-lg border shadow-sm sm:h-28 sm:w-28" />
+          <div className="flex min-w-0 flex-col gap-1">
             <div className="flex items-center gap-2 text-green-700 font-semibold text-sm">
               <FolderOpen size={16} />
               Image auto-assigned from local folder
@@ -215,16 +215,16 @@ const Products = () => {
               className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
             />
             {imageFile && imagePreview && (
-              <div className="mt-3 flex items-center gap-3">
+              <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <img src={imagePreview} alt="preview" className="h-24 w-24 object-cover rounded-lg border shadow-sm" />
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs text-gray-500">Your upload preview</p>
-                  <p className="text-xs font-medium text-gray-700 mt-1">{imageFile.name}</p>
+                  <p className="text-xs font-medium text-gray-700 mt-1 break-all">{imageFile.name}</p>
                 </div>
               </div>
             )}
             {!imageFile && imagePreview && (
-              <div className="mt-3 flex items-center gap-3">
+              <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <img src={imagePreview} alt="default" className="h-16 w-16 object-cover rounded-lg border opacity-50" />
                 <p className="text-xs text-gray-400 italic">Default image will be used if nothing is uploaded</p>
               </div>
@@ -245,11 +245,11 @@ const Products = () => {
 
   return (
     <AdminLayout>
-      <h1 className="text-3xl font-bold mb-8 text-gray-800">Products &amp; Inventory</h1>
+      <h1 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-gray-800">Products &amp; Inventory</h1>
 
       {/* ── ADD / EDIT FORM ── */}
-      <div className="bg-white p-6 rounded-2xl shadow-sm mb-8 border border-gray-100">
-        <h2 className="text-xl font-semibold mb-5 text-gray-700 flex items-center gap-2">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm mb-8 border border-gray-100">
+        <h2 className="text-lg sm:text-xl font-semibold mb-5 text-gray-700 flex items-center gap-2">
           {isEditing ? <Edit2 size={22} className="text-blue-500" /> : <PlusCircle size={22} className="text-blue-500" />}
           {isEditing ? 'Edit Product' : 'Add Product'}
         </h2>
@@ -264,7 +264,7 @@ const Products = () => {
               placeholder='e.g. "Biriyani" — system checks local /uploads folder automatically'
               value={formData.name}
               onChange={handleNameChange}
-              className="border px-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
+              className="w-full min-w-0 border px-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
               required
             />
           </div>
@@ -277,7 +277,7 @@ const Products = () => {
               placeholder="0"
               value={formData.price}
               onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-              className="border px-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
+              className="w-full min-w-0 border px-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
               required
               min="0"
             />
@@ -293,7 +293,7 @@ const Products = () => {
               placeholder={formData.unit === 'kg' ? '0.5' : '0'}
               value={formData.quantity}
               onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-              className="border px-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
+              className="w-full min-w-0 border px-4 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
               required
               min="0"
               step={formData.unit === 'kg' ? '0.01' : '1'}
@@ -303,7 +303,7 @@ const Products = () => {
           {/* Unit */}
           <div className="flex flex-col">
             <label className="text-sm font-medium text-gray-600 mb-1">Sold By (Unit)</label>
-            <div className="flex gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row">
               {['piece', 'kg'].map(u => (
                 <button
                   key={u}
@@ -334,7 +334,7 @@ const Products = () => {
             <select
               value={formData.category}
               onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-              className="border px-4 py-2.5 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
+              className="w-full min-w-0 border px-4 py-2.5 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
               required
             >
               <option value="">Select Category</option>
@@ -361,10 +361,10 @@ const Products = () => {
           </div>
 
           {/* Buttons */}
-          <div className="md:col-span-2 flex gap-3 mt-2">
+          <div className="md:col-span-2 flex flex-col gap-3 mt-2 sm:flex-row">
             <button
               type="submit"
-              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-2.5 rounded-xl transition shadow"
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-2.5 rounded-xl transition shadow sm:w-auto"
             >
               {isEditing ? 'Update Inventory' : 'Add to Inventory'}
             </button>
@@ -372,7 +372,7 @@ const Products = () => {
               <button
                 type="button"
                 onClick={resetForm}
-                className="flex items-center gap-1 bg-gray-100 hover:bg-gray-200 text-gray-600 font-medium px-5 py-2.5 rounded-xl transition"
+                className="flex w-full items-center justify-center gap-1 bg-gray-100 hover:bg-gray-200 text-gray-600 font-medium px-5 py-2.5 rounded-xl transition sm:w-auto"
               >
                 <X size={16} /> {isEditing ? 'Cancel Edit' : 'Clear'}
               </button>
@@ -382,7 +382,7 @@ const Products = () => {
       </div>
 
       {/* ── HOW IT WORKS info ── */}
-      <div className="mb-6 bg-amber-50 border border-amber-200 rounded-xl px-5 py-3 text-sm text-amber-800 flex items-start gap-3">
+      <div className="mb-6 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-sm text-amber-800 flex items-start gap-3 sm:px-5">
         <FolderOpen size={18} className="mt-0.5 flex-shrink-0 text-amber-600" />
         <span>
           <strong>Auto-Image Tip:</strong> Place image files in <code className="bg-amber-100 px-1 rounded">backend/uploads/</code> named after the product
@@ -393,10 +393,11 @@ const Products = () => {
 
       {/* ── PRODUCT TABLE ── */}
       <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100">
-        <div className="px-6 py-4 border-b bg-gray-50 flex justify-between items-center">
+        <div className="px-4 py-4 border-b bg-gray-50 flex justify-between items-center sm:px-6">
           <h2 className="font-semibold text-gray-700">All Products ({products.length})</h2>
         </div>
-        <table className="min-w-full divide-y divide-gray-200">
+        <div className="overflow-x-auto">
+        <table className="min-w-[760px] divide-y divide-gray-200">
           <thead className="bg-gray-50">
             <tr>
               {['Image', 'Name', 'Price', 'Unit', 'Category', 'Stock', 'Actions'].map(h => (
@@ -458,6 +459,7 @@ const Products = () => {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </AdminLayout>
   );

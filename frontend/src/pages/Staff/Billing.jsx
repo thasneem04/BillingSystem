@@ -210,15 +210,15 @@ const Billing = () => {
   };
 
   return (
-    <div className="flex h-screen bg-gray-100 overflow-hidden">
+    <div className="flex min-h-screen flex-col bg-gray-100 overflow-x-hidden lg:h-screen lg:flex-row lg:overflow-hidden">
 
       {/* ── Products Grid ── */}
-      <div className="flex-1 p-6 flex flex-col">
-        <div className="flex justify-between items-center mb-6">
+      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
+        <div className="flex flex-col gap-3 mb-5 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
           <h1 className="text-2xl font-bold text-gray-800">POS Terminal</h1>
           <button
             onClick={() => { localStorage.removeItem('userInfo'); navigate('/login'); }}
-            className="flex items-center text-red-500 hover:text-red-700 bg-red-50 px-4 py-2 rounded-lg text-sm"
+            className="flex w-full items-center justify-center text-red-500 hover:text-red-700 bg-red-50 px-4 py-2 rounded-lg text-sm sm:w-auto"
           >
             <LogOut size={16} className="mr-2" /> Logout
           </button>
@@ -235,7 +235,7 @@ const Billing = () => {
           />
         </div>
 
-        <div className="flex-1 overflow-y-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 pr-1 content-start">
+        <div className="grid min-h-[45vh] flex-1 grid-cols-1 content-start gap-3 overflow-y-auto pr-1 min-[380px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
           {products.map(product => {
             const isOut = product.quantity <= 0;
             const isKg  = product.unit === 'kg';
@@ -243,12 +243,12 @@ const Billing = () => {
               <div
                 key={product._id}
                 onClick={() => !isOut && addToCart(product)}
-                className={`bg-white rounded-xl shadow-sm p-4 flex flex-col items-center border transition
+                className={`bg-white rounded-xl shadow-sm p-3 sm:p-4 flex flex-col items-center border transition
                   ${isOut
                     ? 'opacity-50 cursor-not-allowed border-red-200'
                     : 'cursor-pointer hover:shadow-md hover:border-blue-200'}`}
               >
-                <div className="relative w-24 h-24 mb-3">
+                <div className="relative w-20 h-20 mb-3 sm:h-24 sm:w-24">
                   <img
                     src={product.image ? `${BASE_URL}${product.image}` : `${BASE_URL}/uploads/default.jpg`}
                     alt={product.name}
@@ -280,8 +280,8 @@ const Billing = () => {
       </div>
 
       {/* ── Cart Panel ── */}
-      <div className="w-96 bg-white shadow-xl flex flex-col border-l border-gray-200">
-        <div className="p-5 border-b flex items-center gap-2">
+      <div className="flex w-full flex-col border-t border-gray-200 bg-white shadow-xl lg:w-96 lg:border-l lg:border-t-0">
+        <div className="p-4 sm:p-5 border-b flex items-center gap-2">
           <ShoppingBag size={20} className="text-gray-600" />
           <h2 className="text-xl font-bold text-gray-800">Current Order</h2>
           {cart.length > 0 && (
@@ -289,7 +289,7 @@ const Billing = () => {
           )}
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-3">
+        <div className="max-h-[42vh] flex-1 overflow-y-auto p-4 space-y-3 lg:max-h-none">
           {cart.map(item => (
             <div key={item.product} className="bg-gray-50 p-3 rounded-xl border border-gray-100">
               <div className="flex justify-between items-start mb-2">
@@ -304,7 +304,7 @@ const Billing = () => {
 
               {item.unit === 'kg' ? (
                 /* KG item — inline decimal input */
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between lg:flex-row">
                   <div className="flex items-center gap-2">
                     <input
                       type="number"
@@ -324,7 +324,7 @@ const Billing = () => {
                 </div>
               ) : (
                 /* Piece item — +/- buttons */
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <button onClick={() => updatePieceQuantity(item, -1)} className="p-1 bg-white rounded-lg border shadow-sm hover:text-red-500">
                       <Minus size={14} />
@@ -348,7 +348,7 @@ const Billing = () => {
           )}
         </div>
 
-        <div className="p-5 border-t bg-gray-50 space-y-4">
+        <div className="p-4 sm:p-5 border-t bg-gray-50 space-y-4">
           
           {/* Customer Details */}
           <div className="bg-white p-3 rounded-xl border border-gray-200">
@@ -371,13 +371,13 @@ const Billing = () => {
             </div>
           </div>
 
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between items-center gap-4">
             <span className="text-gray-600 font-medium">Total</span>
-            <span className="text-2xl font-bold text-gray-800">₹{totalAmount}</span>
+            <span className="break-all text-2xl font-bold text-gray-800">₹{totalAmount}</span>
           </div>
           <div>
             <p className="text-xs text-gray-500 mb-2 font-medium">Payment Method</p>
-            <div className="flex gap-2">
+            <div className="grid grid-cols-3 gap-2">
               {['Cash', 'UPI', 'Card'].map(m => (
                 <button
                   key={m}

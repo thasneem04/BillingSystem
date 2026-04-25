@@ -72,4 +72,38 @@ const deleteStaff = async (req, res) => {
   }
 };
 
-module.exports = { login, getStaff, addStaff, deleteStaff };
+const updateStaff = async (req, res) => {
+  try {
+    const { name, email, password } = req.body;
+    const user = await User.findById(req.params.id);
+
+    if (!user || user.role !== 'Staff') {
+      return res.status(404).json({ message: 'Staff not found' });
+    }
+
+    const emailOwner = await User.findOne({ email });
+    if (emailOwner && emailOwner._id.toString() !== req.params.id) {
+      return res.status(400).json({ message: 'Email already in use' });
+    }
+
+    user.name = name || user.name;
+    user.email = email || user.email;
+
+    if (password) {
+      const salt = await bcrypt.genSalt(10);
+      user.password = await bcrypt.hash(password, salt);
+    }
+
+    const updatedUser = await user.save();
+    res.json({
+      _id: updatedUser._id,
+      name: updatedUser.name,
+      email: updatedUser.email,
+      role: updatedUser.role
+    });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error' });
+  }
+};
+
+module.exports = { login, getStaff, addStaff, deleteStaff, updateStaff };

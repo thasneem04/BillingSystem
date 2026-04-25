@@ -53,27 +53,28 @@ const Categories = () => {
 
   return (
     <AdminLayout>
-      <h1 className="text-3xl font-bold mb-8 text-gray-800">Manage Categories</h1>
+      <h1 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-gray-800">Manage Categories</h1>
       
-      <div className="bg-white p-6 rounded-xl shadow-sm mb-8">
-        <h2 className="text-xl font-semibold mb-4">Add New Category</h2>
-        <form onSubmit={handleAdd} className="flex gap-4">
+      <div className="bg-white p-4 sm:p-6 rounded-xl shadow-sm mb-8">
+        <h2 className="text-lg sm:text-xl font-semibold mb-4">Add New Category</h2>
+        <form onSubmit={handleAdd} className="flex flex-col gap-4 sm:flex-row">
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Category Name"
-            className="flex-1 border px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+            className="min-w-0 flex-1 border px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
             required
           />
-          <button type="submit" className="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition">
+          <button type="submit" className="w-full bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition sm:w-auto">
             Add
           </button>
         </form>
       </div>
 
       <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-        <table className="min-w-full divide-y divide-gray-200">
+        <div className="overflow-x-auto">
+        <table className="min-w-[420px] divide-y divide-gray-200">
           <thead className="bg-gray-50">
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
@@ -96,6 +97,7 @@ const Categories = () => {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </AdminLayout>
   );

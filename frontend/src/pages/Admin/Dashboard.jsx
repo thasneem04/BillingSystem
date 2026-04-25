@@ -33,10 +33,10 @@ const AdminDashboard = () => {
 
   return (
     <AdminLayout>
-      <h1 className="text-3xl font-bold mb-6 text-gray-800">Business Overview</h1>
+      <h1 className="text-2xl sm:text-3xl font-bold mb-6 text-gray-800">Business Overview</h1>
 
       {/* ── Today's Performance & Balance ── */}
-      <h2 className="text-xl font-bold mb-4 text-gray-800">Today's Performance</h2>
+      <h2 className="text-lg sm:text-xl font-bold mb-4 text-gray-800">Today's Performance</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <div className="bg-white p-6 rounded-xl shadow-sm flex items-center space-x-4 border-l-4 border-emerald-500 border border-r-gray-100 border-t-gray-100 border-b-gray-100">
           <div className="p-3 bg-emerald-100 rounded-full text-emerald-600"><IndianRupee size={24} /></div>
@@ -59,7 +59,7 @@ const AdminDashboard = () => {
             <Wallet size={18} className="text-amber-500" />
             <p className="text-gray-600 text-sm font-bold">Register Balance</p>
           </div>
-          <div className="flex items-center space-x-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:space-x-3 sm:gap-0">
             <div>
               <p className="text-xs text-gray-400">Opening Balance</p>
               <input 
@@ -79,8 +79,8 @@ const AdminDashboard = () => {
       </div>
 
       {/* ── Time-based Analytics (Peak Hours) ── */}
-      <h2 className="text-xl font-bold mb-4 text-gray-800 flex items-center"><Clock className="mr-2 text-indigo-500" /> Time-Based Sales Analytics</h2>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <h2 className="text-lg sm:text-xl font-bold mb-4 text-gray-800 flex items-center"><Clock className="mr-2 text-indigo-500" /> Time-Based Sales Analytics</h2>
+      <div className="grid grid-cols-1 min-[380px]:grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         {stats.timeSlots && Object.entries(stats.timeSlots).map(([slot, data]) => {
           const isPeak = slot === peakSlot && data.revenue > 0;
           return (
@@ -97,7 +97,7 @@ const AdminDashboard = () => {
       </div>
 
       {/* ── All-time Overview ── */}
-      <h2 className="text-xl font-bold mb-4 text-gray-800">All-time Overview</h2>
+      <h2 className="text-lg sm:text-xl font-bold mb-4 text-gray-800">All-time Overview</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <div className="bg-white p-5 rounded-xl shadow-sm flex items-center space-x-4 border border-gray-100">
           <div className="p-3 bg-gray-100 rounded-full text-gray-600"><IndianRupee size={20} /></div>
@@ -125,9 +125,10 @@ const AdminDashboard = () => {
       {/* ── Tables ── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
         <div>
-          <h2 className="text-xl font-bold mb-4 text-gray-800 flex items-center"><TrendingUp className="mr-2 text-green-500" /> Top Selling Items</h2>
+          <h2 className="text-lg sm:text-xl font-bold mb-4 text-gray-800 flex items-center"><TrendingUp className="mr-2 text-green-500" /> Top Selling Items</h2>
           <div className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100">
-            <table className="min-w-full divide-y divide-gray-200">
+            <div className="overflow-x-auto">
+            <table className="min-w-[420px] divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Item Name</th>
@@ -146,13 +147,15 @@ const AdminDashboard = () => {
                 )}
               </tbody>
             </table>
+            </div>
           </div>
         </div>
 
         <div>
-          <h2 className="text-xl font-bold mb-4 text-gray-800 flex items-center"><AlertTriangle className="mr-2 text-red-500" /> Low Stock Alerts</h2>
+          <h2 className="text-lg sm:text-xl font-bold mb-4 text-gray-800 flex items-center"><AlertTriangle className="mr-2 text-red-500" /> Low Stock Alerts</h2>
           <div className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100">
-            <table className="min-w-full divide-y divide-gray-200">
+            <div className="overflow-x-auto">
+            <table className="min-w-[460px] divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Product</th>
@@ -180,15 +183,17 @@ const AdminDashboard = () => {
                 )}
               </tbody>
             </table>
+            </div>
           </div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
         <div>
-          <h2 className="text-xl font-bold mb-4 text-gray-800 flex items-center"><BarChart3 className="mr-2 text-blue-500" /> Day-wise Sales</h2>
+          <h2 className="text-lg sm:text-xl font-bold mb-4 text-gray-800 flex items-center"><BarChart3 className="mr-2 text-blue-500" /> Day-wise Sales</h2>
           <div className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100">
-            <table className="min-w-full divide-y divide-gray-200">
+            <div className="overflow-x-auto">
+            <table className="min-w-[420px] divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Day</th>
@@ -207,13 +212,15 @@ const AdminDashboard = () => {
                 )}
               </tbody>
             </table>
+            </div>
           </div>
         </div>
 
         <div>
-          <h2 className="text-xl font-bold mb-4 text-gray-800 flex items-center"><Users className="mr-2 text-purple-500" /> Top Customers</h2>
+          <h2 className="text-lg sm:text-xl font-bold mb-4 text-gray-800 flex items-center"><Users className="mr-2 text-purple-500" /> Top Customers</h2>
           <div className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100">
-            <table className="min-w-full divide-y divide-gray-200">
+            <div className="overflow-x-auto">
+            <table className="min-w-[560px] divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Customer</th>
@@ -237,6 +244,7 @@ const AdminDashboard = () => {
                 )}
               </tbody>
             </table>
+            </div>
           </div>
         </div>
       </div>
